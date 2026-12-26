@@ -1,23 +1,23 @@
-![大鹏展翅] II · Neon Break II，持剑主角与战锤首领在天台对峙](assets/images/cover.jpg)
-
-![OLD MENG突围 II · Neon Break II，持剑主角与战锤首领在天台对峙](assets/images/cover.jpg)
-
-
-<div align="center">
-
 # 大鹏展翅 II · Neon Break II
 
-**[▶ 在线试玩](https://r414999895-source.github.io/neon-fist/)　 · 　[↓ 下载 ZIP](https://github.com/r414999895-source/neon-fist/archive/refs/heads/main.zip)　 · 　[武器与闯关指南](docs/guide.md)　 · 　[反馈问题](https://github.com/r414999895-source/neon-fist/issues/new?template=bug_report.md)**
+[**▶ 在线试玩**](https://r414999895-source.github.io/neon-fist/)　·　[版本下载](https://github.com/r414999895-source/neon-fist/releases)　·　[武器与闯关指南](docs/guide.md)　·　[反馈问题](https://github.com/r414999895-source/neon-fist/issues/new?template=bug_report.md)
 
-单人横版格斗　 / 　电脑键盘　 / 　HTML5　 / 　支持离线
+![持剑主角与战锤首领在天台对峙](assets/images/cover.jpg)
 
-</div>
+单人横版格斗 · 电脑键盘 · HTML5 · 支持离线
 
 <!-- release:start -->
-**[查看正式发布版](https://github.com/r414999895-source/neon-fist/releases)** · 推送新标签并通过检查后，这里会自动显示版本说明和离线包。
+**[V0.1.0 · 发布说明](CHANGELOG.md)** · [查看发布页](https://github.com/r414999895-source/neon-fist/releases)
 <!-- release:end -->
 
-从落日天台打到极夜之巅，击败 40 名敌人。捡起对手掉落的武器，必杀技也会随之改变。用长枪突围，或等敌人围上来，再用战锤一击震开。
+## 八关，八种武器
+
+从落日天台一路打到极夜之巅，击败 40 名敌人。捡起敌人掉落的武器，你的必杀技也会随之改变。
+
+- **近战突围**　长枪能直线穿刺，战锤适合在被包围时震开敌人。
+- **远程压制**　用猎弓锁定落箭位置，或用机枪连续扫射。弹药耗尽后自动换回拳套。
+- **首领换招**　第四关和第八关的首领会在半血时换武器。留意地上的红色预警，跳出攻击范围再反击。
+- **雨夜战场**　蓝湾码头、霓光街市和极夜之巅会下雨，第六关雷暴高架还有闪电。
 
 ## 第一局怎么玩
 
@@ -25,7 +25,7 @@
 2. 开局按 **E** 捡起长剑。用 **W / S** 和敌人站到同一排，靠近后按住 **J** 连击。
 3. 留意左上角的能量条。等敌人排成一线，按 **L** 释放「裂光斩」。
 
-**想离线玩？** [下载压缩包](https://github.com/r414999895-source/neon-fist/archive/refs/heads/main.zip)，全部解压后双击文件夹里的 `index.html`。无需安装软件，也可以只把这个文件发给朋友。
+**离线游玩**　在 [Releases](https://github.com/r414999895-source/neon-fist/releases) 的 Assets 中下载 `neon-fist-offline.zip`，解压后双击 `index.html`。无需安装 Node.js。想研究代码可以[下载完整源码](https://github.com/r414999895-source/neon-fist/archive/refs/heads/main.zip)。
 
 ![月影花园战斗画面，主角使用双刃，翼弓手的箭雨即将落在红圈内](assets/images/battle.jpg)
 
@@ -45,7 +45,7 @@
 ## 想了解更多？
 
 - [八种武器与首领打法](docs/guide.md) · 查看耐久、弹药和各关补给。
-- [版本记录](CHANGELOG.md) · 查看第二版新增内容。
+- [版本记录](CHANGELOG.md) · 查看各版本的玩法与工程变更。
 - [提出玩法建议](https://github.com/r414999895-source/neon-fist/issues/new?template=feature_request.md) · 说说你希望下一关加入什么。
 
 ## 开发与协作
@@ -59,4 +59,7 @@ node --test
 ```
 
 [目录说明](docs/development.md) · [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全报告](SECURITY.md) · [MIT 许可证](LICENSE)
-分支测试ashdaoisdhnaosdo
+
+## 发布新版本
+
+将新标签推送到 GitHub 后，[发布工作流](https://github.com/r414999895-source/neon-fist/actions/workflows/release.yml) 会先运行检查，再上传离线 ZIP 和完整提交记录 `RELEASE_NOTES.md`，最后更新首页的版本链接。建议使用附注标签，把面向玩家的更新说明写入标签正文。
