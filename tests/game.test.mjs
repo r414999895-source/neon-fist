@@ -75,3 +75,15 @@ test('模拟连续闯过八关并击倒全部 40 名敌人', () => simulate(`
   }
   assert.equal(mode,'won'); assert.equal(stage,7); assert.equal(kills,40);
 `));
+
+test('雨天与雷暴关卡天气配置及渲染正常', () => simulate(`
+  assert.deepEqual(levels.map(l => l[5]), ['', 'rain', 'rain', '', '', 'storm', '', 'rain']);
+  start();
+  for (let s = 0; s < levels.length; s++) {
+    stage = s;
+    for (const time of [0, 0.05, 0.18, 1.25]) {
+      t = time;
+      draw();
+    }
+  }
+`));
