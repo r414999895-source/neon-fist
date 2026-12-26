@@ -1,19 +1,76 @@
 name: Game checks
+
+# 分支提交、拉取请求和手动运行都要验证离线游戏。
 on:
   push:
+    branches: ['**']
   pull_request:
   workflow_dispatch:
+
 permissions:
   contents: read
+
+# 同一分支或同一个 PR 只保留最近一轮检查。
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  verify:
+    name: Game and docs (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          package-manager-cache: false
+
+      # 先检查已提交的成品，避免重新构建掩盖漏提交的问题。
+      - name: Verify committed index.html
+        run: node scripts/build.mjs --check
+
+      - name: Rebuild offline game
+        run: |
+          node scripts/build.mjs
+          git diff --exit-code -- index.html
+
+      - name: Run gameplay, weather and documentation tests
+        run: node --test
+
+  # 保留原有 test 检查名称，两个版本都成功才允许打包。
   test:
+    needs: verify
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Require all Node.js checks
+        run: test "${{ needs.verify.result }}" = "success"
+
+      - name: Checkout verified game
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Check offline build
-        run: node scripts/build.mjs --check
-      - name: Test game and documentation
-        run: node --test
+
+      - name: Save offline game
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: neon-fist-offline
+          path: |
+            index.html
+            LICENSE
+          if-no-files-found: error
+          retention-days: 14
