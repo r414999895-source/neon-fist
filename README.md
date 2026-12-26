@@ -7,7 +7,12 @@
 单人横版格斗 · 电脑键盘 · HTML5 · 支持离线
 
 <!-- release:start -->
-**[V0.1.0 · 发布说明](CHANGELOG.md)** · [查看发布页](https://github.com/r414999895-source/neon-fist/releases)
+**[最新版本 V0.1.0](https://github.com/r414999895-source/neon-fist/releases/tag/V0.1.0)** · [下载离线 ZIP](https://github.com/r414999895-source/neon-fist/releases/download/V0.1.0/neon-fist-offline.zip)
+
+完整历史 · 25 次提交
+- [f73a698](https://github.com/r414999895-source/neon-fist/commit/f73a698674c976598abfea0b88f33e5214c08031) docs: 发布 V0.1.0，整理游戏玩法、离线下载与版本记录
+- [704124f](https://github.com/r414999895-source/neon-fist/commit/704124f96eb8c169a38825b84bafab0053a6a2d0) ci: 推送新标签后自动发布离线游戏、汇总变更并同步 README
+- [3e2fa23](https://github.com/r414999895-source/neon-fist/commit/3e2fa239ad4dff0e5c804936024939bc3897beeb) ci: 在 Node 22/24 验证离线构建和游戏测试，通过后保存主分支游戏包
 <!-- release:end -->
 
 ## 八关，八种武器
